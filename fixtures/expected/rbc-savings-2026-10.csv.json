@@ -1,0 +1,204 @@
+{
+  "fixture": "rbc-savings-2026-10.csv",
+  "preset": "rbc-savings",
+  "ownerDefaults": {
+    "defaultOwnerId": 3
+  },
+  "rows": [
+    {
+      "line": 2,
+      "raw": {
+        "Account Type": "Savings",
+        "Account Number": "00000-7654321",
+        "Transaction Date": "10-01-2026",
+        "Cheque Number": "",
+        "Description 1": "BONUS DEPOSIT INTEREST",
+        "Description 2": "",
+        "CAD$": "0.5",
+        "USD$": ""
+      },
+      "status": "parsed",
+      "date": "2026-10-01",
+      "postedDate": null,
+      "amountCents": 50,
+      "description": "BONUS DEPOSIT INTEREST",
+      "memo": null,
+      "merchantKey": "BONUS DEPOSIT INTEREST",
+      "bankCategory": null,
+      "externalId": null,
+      "dedupKey": "400c2097fde752dc22fd8ab52a84f5fbc24600af1e2ac62c7c2b44858232d909",
+      "ownerHint": null,
+      "ownerId": 3
+    },
+    {
+      "line": 3,
+      "raw": {
+        "Account Type": "Savings",
+        "Account Number": "00000-7654321",
+        "Transaction Date": "10-01-2026",
+        "Cheque Number": "",
+        "Description 1": "DEPOSIT INTEREST",
+        "Description 2": "",
+        "CAD$": "7.56",
+        "USD$": ""
+      },
+      "status": "parsed",
+      "date": "2026-10-01",
+      "postedDate": null,
+      "amountCents": 756,
+      "description": "DEPOSIT INTEREST",
+      "memo": null,
+      "merchantKey": "DEPOSIT INTEREST",
+      "bankCategory": null,
+      "externalId": null,
+      "dedupKey": "6a9ad8760e03698a6e132a8dc836ed0e2852e0d14fda40882ad436ab41a75c46",
+      "ownerHint": null,
+      "ownerId": 3
+    },
+    {
+      "line": 4,
+      "raw": {
+        "Account Type": "Savings",
+        "Account Number": "00000-7654321",
+        "Transaction Date": "10-02-2026",
+        "Cheque Number": "",
+        "Description 1": "E-TRANSFER - AUTODEPOSIT",
+        "Description 2": "ALEX SAMPLE",
+        "CAD$": "1200",
+        "USD$": ""
+      },
+      "status": "parsed",
+      "date": "2026-10-02",
+      "postedDate": null,
+      "amountCents": 120000,
+      "description": "E-TRANSFER - AUTODEPOSIT ALEX SAMPLE",
+      "memo": null,
+      "merchantKey": "E-TRANSFER - AUTODEPOSIT",
+      "bankCategory": null,
+      "externalId": null,
+      "dedupKey": "5b54c610f97b248cc3afd9265c05da05b993e90f7e0fb884800d1b3485ec6e8b",
+      "ownerHint": null,
+      "ownerId": 3
+    },
+    {
+      "line": 5,
+      "raw": {
+        "Account Type": "Savings",
+        "Account Number": "00000-7654321",
+        "Transaction Date": "10-10-2026",
+        "Cheque Number": "",
+        "Description 1": "PAYROLL DEPOSIT",
+        "Description 2": "NORTHWIND MFG",
+        "CAD$": "500",
+        "USD$": ""
+      },
+      "status": "parsed",
+      "date": "2026-10-10",
+      "postedDate": null,
+      "amountCents": 50000,
+      "description": "PAYROLL DEPOSIT NORTHWIND MFG",
+      "memo": null,
+      "merchantKey": "PAYROLL DEPOSIT NORTHWIND",
+      "bankCategory": null,
+      "externalId": null,
+      "dedupKey": "36d46fa431738126118671db76b962d1df720f4cc0966ea3dcd265985f70e12c",
+      "ownerHint": null,
+      "ownerId": 3
+    },
+    {
+      "line": 6,
+      "raw": {
+        "Account Type": "Savings",
+        "Account Number": "00000-7654321",
+        "Transaction Date": "10/16/2026",
+        "Cheque Number": "",
+        "Description 1": "TRANSFER OUT",
+        "Description 2": "TO CHEQUING",
+        "CAD$": "-300",
+        "USD$": ""
+      },
+      "status": "parsed",
+      "date": "2026-10-16",
+      "postedDate": null,
+      "amountCents": -30000,
+      "description": "TRANSFER OUT TO CHEQUING",
+      "memo": null,
+      "merchantKey": "TRANSFER OUT TO",
+      "bankCategory": null,
+      "externalId": null,
+      "dedupKey": "8b08b71389e1a0303b1e0cc475c3fedc11b81d8683097c9e5ba5ed80c60470e8",
+      "ownerHint": null,
+      "ownerId": 3
+    },
+    {
+      "line": 7,
+      "raw": {
+        "Account Type": "Savings",
+        "Account Number": "00000-7654321",
+        "Transaction Date": "10/28/2026",
+        "Cheque Number": "",
+        "Description 1": "E-TRANSFER",
+        "Description 2": "",
+        "CAD$": "-114",
+        "USD$": ""
+      },
+      "status": "parsed",
+      "date": "2026-10-28",
+      "postedDate": null,
+      "amountCents": -11400,
+      "description": "E-TRANSFER",
+      "memo": null,
+      "merchantKey": "E-TRANSFER",
+      "bankCategory": null,
+      "externalId": null,
+      "dedupKey": "be39a60efc83bfcf01b3931a178a194a6d85b83ab1df75ba4520b9e738d0d25d",
+      "ownerHint": null,
+      "ownerId": 3
+    },
+    {
+      "line": 8,
+      "raw": {
+        "Account Type": "",
+        "Account Number": "",
+        "Transaction Date": "",
+        "Cheque Number": "",
+        "Description 1": "",
+        "Description 2": "",
+        "CAD$": "",
+        "USD$": ""
+      },
+      "status": "skipped",
+      "reason": "Blank line"
+    },
+    {
+      "line": 9,
+      "raw": {
+        "Account Type": "",
+        "Account Number": "",
+        "Transaction Date": "",
+        "Cheque Number": "",
+        "Description 1": "",
+        "Description 2": "",
+        "CAD$": "",
+        "USD$": ""
+      },
+      "status": "skipped",
+      "reason": "Blank line"
+    },
+    {
+      "line": 10,
+      "raw": {
+        "Account Type": "",
+        "Account Number": "",
+        "Transaction Date": "",
+        "Cheque Number": "",
+        "Description 1": "",
+        "Description 2": "",
+        "CAD$": "",
+        "USD$": ""
+      },
+      "status": "skipped",
+      "reason": "Blank line"
+    }
+  ]
+}

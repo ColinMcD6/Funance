@@ -846,3 +846,38 @@ choice are in DECISIONS.md under M10.
 - H4: open the app from a phone, run a restore, read the README.
 - A future nav item that is not used every month should set `more: true`.
 - Run the `.sh` scripts once on a Mac before relying on them.
+
+## RBC presets from real exports (2026-12-25, branch `rbc-presets`)
+
+### Built
+
+- Three RBC presets replace the single unverified `rbc` preset: **RBC chequing**
+  (`rbc-chequing`), **RBC savings** (`rbc-savings`) and **RBC Visa** (`rbc-visa`, type
+  `credit_card`). They share one mapping (`rbcMapping()` in `packages/core/src/csv/presets.ts`),
+  checked against three real RBC exports; the header row matched the preset written from memory.
+- `parseCsvDate`: the slash formats also accept `-` as the separator (same separator twice),
+  because the RBC exports mix `4/15/2026` and `04-01-2026` in one file.
+- Synthetic fixtures `rbc-savings-2026-10.csv` and `rbc-visa-2026-10.csv` in the real export's
+  style (BOM, unquoted, mixed separators, amounts like `-43` and `0.5`, trailing `,,,,,,,` rows),
+  with golden files and tests. The seed's RBC account now names `rbc-chequing`.
+
+### Verified
+
+- `pnpm check:all` passes (850 Vitest tests, 32 Playwright tests).
+- The three real exports (outside the repo, not committed) parse with no errors: every
+  transaction row is read and every all-comma row is skipped as a blank line.
+
+### Deviations
+
+- Contract change in `packages/shared` (preset ids), recorded in DECISIONS.md and committed
+  first. No migration: preset ids are not stored.
+
+### Follow-ups
+
+- Existing databases keep their one seeded RBC account (chequing). Add the RBC savings and RBC
+  Visa accounts in Settings > Accounts, choosing the new presets; the owner defaults to whoever
+  you pick there (PLAN.md assigned RBC to Emily).
+- The real samples look re-saved by a spreadsheet (dashed dates only where the day is 12 or
+  less). If a raw RBC download ever uses another date style, the preview will show date errors.
+- RBC Visa card payments: check the description on a real payment row and add it to the card
+  payment rules if it is not `PAYMENT - THANK YOU`.

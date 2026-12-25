@@ -1,4 +1,28 @@
-import type { CsvPreset, CsvPresetId } from '@funance/shared';
+import type { CsvMapping, CsvPreset, CsvPresetId } from '@funance/shared';
+
+/**
+ * RBC exports chequing, savings and Visa accounts in one layout (checked against real exports,
+ * DECISIONS.md 2026-12-25). The file starts with a BOM, dates come as `4/15/2026` or
+ * `04-01-2026` (month first), amounts drop trailing zeros (`-16.9`), purchases are negative on
+ * the Visa too, and the file ends with all-comma rows, which are skipped as blank lines.
+ * `USD$` is ignored. `Account Number` is the account filter column for multi-account exports;
+ * no filter value is set, so a one-account export imports every row.
+ */
+function rbcMapping(): CsvMapping {
+  return {
+    encoding: 'utf-8',
+    hasHeader: true,
+    columns: {
+      date: 'Transaction Date',
+      description: ['Description 1', 'Description 2'],
+      amount: 'CAD$',
+      accountFilter: 'Account Number',
+    },
+    dateFormat: 'M/d/yyyy',
+    amountSign: 'negative_is_outflow',
+    skipZeroAmount: false,
+  };
+}
 
 /**
  * Preset CSV mappings, one per supported bank export (PLAN.md section 2, "CSV mapping").
@@ -87,23 +111,25 @@ export const csvPresets: readonly CsvPreset[] = [
     },
   },
   {
-    id: 'rbc',
-    label: 'RBC (unverified layout)',
+    id: 'rbc-chequing',
+    label: 'RBC chequing',
     institution: 'rbc',
     type: 'chequing',
-    mapping: {
-      encoding: 'utf-8',
-      hasHeader: true,
-      columns: {
-        date: 'Transaction Date',
-        description: ['Description 1', 'Description 2'],
-        amount: 'CAD$',
-        accountFilter: 'Account Number',
-      },
-      dateFormat: 'M/d/yyyy',
-      amountSign: 'negative_is_outflow',
-      skipZeroAmount: false,
-    },
+    mapping: rbcMapping(),
+  },
+  {
+    id: 'rbc-savings',
+    label: 'RBC savings',
+    institution: 'rbc',
+    type: 'savings',
+    mapping: rbcMapping(),
+  },
+  {
+    id: 'rbc-visa',
+    label: 'RBC Visa',
+    institution: 'rbc',
+    type: 'credit_card',
+    mapping: rbcMapping(),
   },
 ];
 

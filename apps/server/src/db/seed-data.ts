@@ -89,8 +89,13 @@ export const SEED_ACCOUNTS: readonly SeedAccount[] = [
     preset: 'walmart-mastercard',
     defaultOwner: 'Joint',
   },
-  // RBC's account type is unconfirmed (PLAN.md section 8); chequing is assumed.
-  { name: 'RBC', institution: 'rbc', type: 'chequing', preset: 'rbc', defaultOwner: 'Emily' },
+  {
+    name: 'RBC',
+    institution: 'rbc',
+    type: 'chequing',
+    preset: 'rbc-chequing',
+    defaultOwner: 'Emily',
+  },
 ];
 
 /** Descriptions that mark a credit card payment; each becomes a rule setting Card Payment. */

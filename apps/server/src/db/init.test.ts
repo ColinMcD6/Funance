@@ -98,7 +98,7 @@ describe('initDatabase on an empty path', () => {
       'Tangerine Mastercard': getCsvPreset('tangerine-mastercard').mapping,
       'Simplii Visa': getCsvPreset('simplii').mapping,
       'Walmart Mastercard': getCsvPreset('walmart-mastercard').mapping,
-      RBC: getCsvPreset('rbc').mapping,
+      RBC: getCsvPreset('rbc-chequing').mapping,
     };
     expect(mappings).toEqual(expected);
     // Every Walmart row is Joint whichever cardholder made the purchase.

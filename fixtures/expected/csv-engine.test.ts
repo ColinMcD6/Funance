@@ -31,7 +31,9 @@ const FIXTURE_PRESETS: Record<string, CsvPresetId> = {
   'tangerine-mastercard-2026-10.csv': 'tangerine-mastercard',
   'simplii-visa-2026-10.csv': 'simplii',
   'walmart-mastercard-2026-09.csv': 'walmart-mastercard',
-  'rbc-chequing-2026-10.csv': 'rbc',
+  'rbc-chequing-2026-10.csv': 'rbc-chequing',
+  'rbc-savings-2026-10.csv': 'rbc-savings',
+  'rbc-visa-2026-10.csv': 'rbc-visa',
   'malformed.csv': 'tangerine-chequing',
   'wrong-headers.csv': 'tangerine-chequing',
 };
@@ -232,7 +234,7 @@ describe('Walmart Mastercard', () => {
 
 describe('RBC', () => {
   it('joins Description 1 and 2, and filters by account number when one is set', () => {
-    const preset = getCsvPreset('rbc').mapping;
+    const preset = getCsvPreset('rbc-chequing').mapping;
     const all = parseFixture('rbc-chequing-2026-10.csv');
     expect(statusCounts(all)).toEqual({ parsed: 30 });
     const parsed = parsedOnly(all);
@@ -258,6 +260,43 @@ describe('RBC', () => {
   });
 });
 
+describe('RBC export style (BOM, mixed date separators, short amounts, blank rows)', () => {
+  it('reads the Visa export: purchases out, payment and refund in, blank rows skipped', () => {
+    const rows = parseFixture('rbc-visa-2026-10.csv');
+    expect(statusCounts(rows)).toEqual({ parsed: 14, skipped: 5 });
+    for (const row of rows.filter((r) => r.status === 'skipped')) {
+      expect('reason' in row && row.reason).toBe('Blank line');
+    }
+    const parsed = parsedOnly(rows);
+    expect(
+      parsed.filter((r) => r.description === 'SAMPLE PHYSIO CLINIC' && r.date === '2026-10-01'),
+    ).toHaveLength(2);
+    expect(parsed.find((r) => r.description === 'PAYMENT - THANK YOU')).toMatchObject({
+      date: '2026-10-14',
+      amountCents: 50000,
+    });
+    expect(
+      parsed.find((r) => r.description === 'BOOKNOOK ONLINE' && r.amountCents > 0),
+    ).toMatchObject({ date: '2026-10-21', amountCents: 1690 });
+    expect(parsed.find((r) => r.amountCents === -661)).toMatchObject({ date: '2026-10-03' });
+    expect(parsed.filter((r) => r.amountCents > 0)).toHaveLength(2);
+  });
+
+  it('reads the savings export, including a 0.5 bonus interest row', () => {
+    const rows = parseFixture('rbc-savings-2026-10.csv');
+    expect(statusCounts(rows)).toEqual({ parsed: 6, skipped: 3 });
+    const parsed = parsedOnly(rows);
+    expect(parsed.map((r) => [r.date, r.amountCents, r.description])).toEqual([
+      ['2026-10-01', 50, 'BONUS DEPOSIT INTEREST'],
+      ['2026-10-01', 756, 'DEPOSIT INTEREST'],
+      ['2026-10-02', 120000, 'E-TRANSFER - AUTODEPOSIT ALEX SAMPLE'],
+      ['2026-10-10', 50000, 'PAYROLL DEPOSIT NORTHWIND MFG'],
+      ['2026-10-16', -30000, 'TRANSFER OUT TO CHEQUING'],
+      ['2026-10-28', -11400, 'E-TRANSFER'],
+    ]);
+  });
+});
+
 describe('malformed input', () => {
   it('produces error rows with reasons and does not throw', () => {
     const rows = parseFixture('malformed.csv');
@@ -280,7 +319,9 @@ describe('malformed input', () => {
       'tangerine-mastercard',
       'simplii',
       'walmart-mastercard',
-      'rbc',
+      'rbc-chequing',
+      'rbc-savings',
+      'rbc-visa',
     ].map((id) => ({ id, mapping: getCsvPreset(id as CsvPresetId).mapping }))) {
       const rows = parseCsv(read('wrong-headers.csv'), mapping, OWNER_DEFAULTS);
       expect(rows, id).toHaveLength(5);

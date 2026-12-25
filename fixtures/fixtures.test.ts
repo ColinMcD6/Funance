@@ -4,7 +4,11 @@ import { describe, expect, it } from 'vitest';
 import { CSV_FIXTURE_DIR, generateFixtures } from './generate.js';
 
 // Header rows copied from PLAN.md section 6, byte for byte. The Simplii header's spaces and
-// trailing space are intentional, and the Walmart file starts with a UTF-8 BOM.
+// trailing space are intentional, and the Walmart file starts with a UTF-8 BOM. The two RBC
+// export-style files copy the header of a real RBC export (unquoted, with a BOM).
+const RBC_EXPORT_HEADER =
+  String.fromCharCode(0xfeff) +
+  'Account Type,Account Number,Transaction Date,Cheque Number,Description 1,Description 2,CAD$,USD$';
 const HEADERS: Record<string, string> = {
   'tangerine-chequing-2026-09.csv': 'Date,Transaction,Name,Memo,Amount',
   'tangerine-chequing-2026-10-overlap.csv': 'Date,Transaction,Name,Memo,Amount',
@@ -14,6 +18,8 @@ const HEADERS: Record<string, string> = {
     '\uFEFF"Date","Posted Date","Reference Number","Activity Type","Status","Transaction Card Number","Merchant Category","Merchant Name","Merchant City","Merchant State/Province","Merchant Country","Merchant Postal Code/Zip","Amount","Rewards","Name on Card"',
   'rbc-chequing-2026-10.csv':
     '"Account Type","Account Number","Transaction Date","Cheque Number","Description 1","Description 2","CAD$","USD$"',
+  'rbc-savings-2026-10.csv': RBC_EXPORT_HEADER,
+  'rbc-visa-2026-10.csv': RBC_EXPORT_HEADER,
 };
 
 // Example rows from PLAN.md section 6, which must appear exactly.
@@ -53,6 +59,9 @@ const ROW_COUNTS: Record<string, number> = {
   'simplii-visa-2026-10.csv': 15,
   'walmart-mastercard-2026-09.csv': 30,
   'rbc-chequing-2026-10.csv': 30,
+  // Data rows plus the all-comma rows a real RBC export ends with.
+  'rbc-savings-2026-10.csv': 6 + 3,
+  'rbc-visa-2026-10.csv': 14 + 5,
   'malformed.csv': 8,
   'wrong-headers.csv': 5,
 };
@@ -134,11 +143,15 @@ describe('fixtures/csv', () => {
     },
   );
 
-  it('starts only the Walmart file with a BOM', () => {
+  it('starts only the Walmart and RBC export-style files with a BOM', () => {
     for (const name of Object.keys(generated)) {
       const bom = readFileSync(join(CSV_FIXTURE_DIR, name)).subarray(0, 3);
       expect(bom.equals(Buffer.from([0xef, 0xbb, 0xbf])), name).toBe(
-        name === 'walmart-mastercard-2026-09.csv',
+        [
+          'walmart-mastercard-2026-09.csv',
+          'rbc-savings-2026-10.csv',
+          'rbc-visa-2026-10.csv',
+        ].includes(name),
       );
     }
   });

@@ -11,6 +11,11 @@ describe('parseCsvDate', () => {
     [' 2026-9-6 ', 'yyyy-MM-dd', '2026-09-06'],
     ['13/10/2026', 'dd/MM/yyyy', '2026-10-13'],
     ['02/29/2028', 'MM/dd/yyyy', '2028-02-29'],
+    // RBC exports mix both separators in one file.
+    ['04-01-2026', 'M/d/yyyy', '2026-04-01'],
+    ['4/15/2026', 'M/d/yyyy', '2026-04-15'],
+    ['4-5-2026', 'MM/dd/yyyy', '2026-04-05'],
+    ['13-10-2026', 'dd/MM/yyyy', '2026-10-13'],
   ] as const)('reads %j in %s as %s', (text, format, iso) => {
     expect(parseCsvDate(text, format)).toBe(iso);
   });
@@ -27,6 +32,10 @@ describe('parseCsvDate', () => {
     ['', 'yyyy-MM-dd'],
     ['2026-00-10', 'yyyy-MM-dd'],
     ['Oct 5 2026', 'M/d/yyyy'],
+    ['04-01/2026', 'M/d/yyyy'],
+    ['04/01-2026', 'M/d/yyyy'],
+    ['13-01-2026', 'M/d/yyyy'],
+    ['04.01.2026', 'M/d/yyyy'],
   ] as const)('rejects %j in %s', (text, format) => {
     expect(parseCsvDate(text, format)).toBeNull();
   });
