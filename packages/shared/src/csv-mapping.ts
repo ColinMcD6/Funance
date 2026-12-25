@@ -66,6 +66,8 @@ export const csvPresetIdSchema = z.enum([
   'tangerine-mastercard',
   'simplii',
   'walmart-mastercard',
-  'rbc',
+  'rbc-chequing',
+  'rbc-savings',
+  'rbc-visa',
 ]);
 export type CsvPresetId = z.infer<typeof csvPresetIdSchema>;

@@ -699,3 +699,31 @@ No contract change and no new dependency. `POST /backup` and `GET /backup/latest
     in use, for example after a dashboard drill-down.
 - The e2e overflow check now covers every page; `e2e/nav.ts` has helpers to reach pages under
   More and to open the folded filters, used by the specs that need them.
+
+## 2026-12-25 · RBC presets from real exports
+
+### Contract change: three RBC preset ids
+
+- `csvPresetIdSchema` replaces `rbc` with `rbc-chequing`, `rbc-savings` and `rbc-visa`. RBC
+  exports chequing, savings and Visa accounts in the same eight-column layout; only the account
+  type differs, so each gets its own preset with the right `type`.
+- No migration: the preset id is not stored. An account copies the preset's mapping when it is
+  created, so existing accounts (including the seeded RBC account) keep working unchanged.
+  The seed now names `rbc-chequing` for the RBC account.
+
+### Layout checked against three real exports (PLAN.md section 8 question answered)
+
+- The header row matches the preset written from memory: `Account Type, Account Number,
+  Transaction Date, Cheque Number, Description 1, Description 2, CAD$, USD$`. In the real files
+  it is unquoted and the file starts with a UTF-8 BOM (already stripped by the engine).
+- `Transaction Date` appears both as `4/15/2026` and as `04-01-2026` within one file (month
+  first in both). The slash date formats now also accept `-` as the separator; both separators
+  in one date must match. Day-first files are still read only with `dd/MM/yyyy`.
+- Amounts are written without trailing zeros (`-43`, `0.5`, `-16.9`); the parser already reads
+  these. Purchases are negative on the Visa as well, so all three use `negative_is_outflow`.
+- Files end with many all-comma rows (`,,,,,,,`); these are already skipped as blank lines.
+- `Account Number` stays mapped as the account filter column with no filter value, so a
+  one-account export imports every row and a multi-account export can be narrowed per account.
+- Fixtures stay synthetic: `rbc-savings-2026-10.csv` and `rbc-visa-2026-10.csv` reproduce the
+  real export's style (BOM, unquoted fields, mixed date separators, short amounts, trailing
+  blank rows) with invented data. No real statement is committed.
