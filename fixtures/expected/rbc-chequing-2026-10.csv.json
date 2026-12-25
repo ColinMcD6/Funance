@@ -1,6 +1,6 @@
 {
   "fixture": "rbc-chequing-2026-10.csv",
-  "preset": "rbc",
+  "preset": "rbc-chequing",
   "ownerDefaults": {
     "defaultOwnerId": 3
   },

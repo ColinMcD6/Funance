@@ -12,7 +12,7 @@ afterAll(() => {
 });
 
 describe('GET /api/csv-presets', () => {
-  it('returns the five presets from core', async () => {
+  it('returns the seven presets from core', async () => {
     const res = await ctx.app.request('/api/csv-presets');
     expect(res.status).toBe(200);
     const presets = csvPresetListResponseSchema.parse(await res.json());
@@ -21,7 +21,9 @@ describe('GET /api/csv-presets', () => {
       'tangerine-mastercard',
       'simplii',
       'walmart-mastercard',
-      'rbc',
+      'rbc-chequing',
+      'rbc-savings',
+      'rbc-visa',
     ]);
     expect(presets).toEqual(csvPresets);
   });

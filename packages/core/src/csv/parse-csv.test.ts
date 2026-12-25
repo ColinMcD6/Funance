@@ -420,7 +420,12 @@ describe('parseCsv', () => {
       simplii: 'Date, Transaction Details, Funds Out, Funds In, Credit Card ',
       'walmart-mastercard':
         'Date,Posted Date,Reference Number,Activity Type,Status,Transaction Card Number,Merchant Category,Merchant Name,Merchant City,Merchant State/Province,Merchant Country,Merchant Postal Code/Zip,Amount,Rewards,Name on Card',
-      rbc: 'Account Type,Account Number,Transaction Date,Cheque Number,Description 1,Description 2,CAD$,USD$',
+      'rbc-chequing':
+        'Account Type,Account Number,Transaction Date,Cheque Number,Description 1,Description 2,CAD$,USD$',
+      'rbc-savings':
+        'Account Type,Account Number,Transaction Date,Cheque Number,Description 1,Description 2,CAD$,USD$',
+      'rbc-visa':
+        'Account Type,Account Number,Transaction Date,Cheque Number,Description 1,Description 2,CAD$,USD$',
     };
     for (const [id, header] of Object.entries(headers)) {
       const width = header.split(',').length;

@@ -389,6 +389,88 @@ function rbcRows(): string[] {
   return sortRows(rows);
 }
 
+// ---- RBC, in the style of a real export (DECISIONS.md 2026-12-25) ----
+// The real files start with a BOM, quote nothing, drop trailing zeros from amounts and end with
+// all-comma rows. Dates whose day is 12 or less come as MM-dd-yyyy, later days as M/d/yyyy.
+
+const RBC_EXPORT_HEADER =
+  'Account Type,Account Number,Transaction Date,Cheque Number,Description 1,Description 2,CAD$,USD$';
+const RBC_BLANK_ROW = ',,,,,,,';
+/** U+FEFF, the UTF-8 byte order mark. */
+const BOM = String.fromCharCode(0xfeff);
+
+/** 1234 cents -> "12.34", -1600 -> "-16", 50 -> "0.5" (the RBC export style). */
+function shortDecimal(cents: number): string {
+  return decimal(cents).replace(/\.?0+$/, '');
+}
+
+const rbcExportDate = (y: number, m: number, d: number) =>
+  d <= 12 ? `${pad2(m)}-${pad2(d)}-${y}` : mdyyyy(y, m, d);
+
+function rbcExportRows(
+  accountType: string,
+  accountNumber: string,
+  rows: readonly (readonly [day: number, desc1: string, desc2: string, cents: number])[],
+): string[] {
+  return [...rows]
+    .sort((a, b) => a[0] - b[0])
+    .map(([d, desc1, desc2, cents]) =>
+      [
+        accountType,
+        accountNumber,
+        rbcExportDate(2026, 10, d),
+        '',
+        desc1,
+        desc2,
+        shortDecimal(cents),
+        '',
+      ].join(','),
+    );
+}
+
+function rbcVisaRows(): string[] {
+  const rng = createRng(202615);
+  const merchants = [
+    'UBER CANADA/UBERTRIP TORONTO',
+    'NORTHSIDE COFFEE WINNIPEG',
+    'SAMPLE PHYSIO CLINIC',
+    'CORNER GROCER WINNIPEG',
+    'BOOKNOOK ONLINE',
+  ];
+  const rows: [number, string, string, number][] = [
+    // Two identical same-day rows; both must import.
+    [1, 'SAMPLE PHYSIO CLINIC', '', -4300],
+    [1, 'SAMPLE PHYSIO CLINIC', '', -4300],
+    [3, 'NORTHSIDE COFFEE WINNIPEG', '', -661],
+    [14, 'PAYMENT - THANK YOU', '', 50000],
+    [21, 'BOOKNOOK ONLINE', '', 1690],
+    ...Array.from({ length: 9 }, (): [number, string, string, number] => [
+      rng.int(1, 31),
+      rng.pick(merchants),
+      '',
+      -rng.int(250, 9000),
+    ]),
+  ];
+  return [
+    ...rbcExportRows('Visa', '4520000000000000', rows),
+    ...Array<string>(5).fill(RBC_BLANK_ROW),
+  ];
+}
+
+function rbcSavingsRows(): string[] {
+  return [
+    ...rbcExportRows('Savings', '00000-7654321', [
+      [1, 'BONUS DEPOSIT INTEREST', '', 50],
+      [1, 'DEPOSIT INTEREST', '', 756],
+      [2, 'E-TRANSFER - AUTODEPOSIT', 'ALEX SAMPLE', 120000],
+      [10, 'PAYROLL DEPOSIT', 'NORTHWIND MFG', 50000],
+      [16, 'TRANSFER OUT', 'TO CHEQUING', -30000],
+      [28, 'E-TRANSFER', '', -11400],
+    ]),
+    ...Array<string>(3).fill(RBC_BLANK_ROW),
+  ];
+}
+
 // ---- Malformed and wrong headers ----
 
 function malformedRows(): string[] {
@@ -441,6 +523,9 @@ export function generateFixtures(): Record<string, string> {
     // Starts with a UTF-8 byte order mark, as the real export does.
     'walmart-mastercard-2026-09.csv': `\uFEFF${lines([WALMART_HEADER, ...walmartRows()])}`,
     'rbc-chequing-2026-10.csv': lines([RBC_HEADER, ...rbcRows()]),
+    // Real RBC exports start with a BOM.
+    'rbc-savings-2026-10.csv': `${BOM}${lines([RBC_EXPORT_HEADER, ...rbcSavingsRows()])}`,
+    'rbc-visa-2026-10.csv': `${BOM}${lines([RBC_EXPORT_HEADER, ...rbcVisaRows()])}`,
     'malformed.csv': lines([TANGERINE_CHEQUING_HEADER, ...malformedRows()]),
     'wrong-headers.csv': lines([WRONG_HEADERS_HEADER, ...wrongHeadersRows()]),
   };

@@ -714,7 +714,7 @@ No contract change and no new dependency. `POST /backup` and `GET /backup/latest
 ### Layout checked against three real exports (PLAN.md section 8 question answered)
 
 - The header row matches the preset written from memory: `Account Type, Account Number,
-  Transaction Date, Cheque Number, Description 1, Description 2, CAD$, USD$`. In the real files
+Transaction Date, Cheque Number, Description 1, Description 2, CAD$, USD$`. In the real files
   it is unquoted and the file starts with a UTF-8 BOM (already stripped by the engine).
 - `Transaction Date` appears both as `4/15/2026` and as `04-01-2026` within one file (month
   first in both). The slash date formats now also accept `-` as the separator; both separators
